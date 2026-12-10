@@ -1,11 +1,7 @@
 from fastapi import APIRouter
+from app.schemas.planner import CampaignRequest
+from app.services.planner_service import generate_plan
 
-from app.schemas.planner import (
-    CampaignRequest,
-)
-from app.services.planner_services import (
-    generate_plan,
-)
 
 router = APIRouter()
 
