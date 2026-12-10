@@ -20,6 +20,7 @@ function App() {
   const [totals, setTotals] = useState(null);
   const [insights, setInsights] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [sortBy, setSortBy] =useState("");
 
   const [platform, setPlatform] = useState("");
   const [campaignType, setCampaignType] =
@@ -111,7 +112,7 @@ function App() {
     return <h2>Loading...</h2>;
   }
 
-  const filteredCampaigns =
+  let filteredCampaigns =
     campaigns.filter((campaign) => {
       const platformMatch =
         !platform ||
@@ -128,6 +129,16 @@ function App() {
         typeMatch
       );
     });
+
+    if (sortBy) {
+      filteredCampaigns = [
+        ...filteredCampaigns,
+      ].sort(
+        (a, b) =>
+          (b[sortBy] || 0) -
+          (a[sortBy] || 0)
+  );
+}
 
   return (
     <div style={{ padding: "20px" }}>
@@ -156,12 +167,10 @@ function App() {
       <Filters
         platform={platform}
         setPlatform={setPlatform}
-        campaignType={
-          campaignType
-        }
-        setCampaignType={
-          setCampaignType
-        }
+        campaignType={campaignType}
+        setCampaignType={setCampaignType}
+        sortBy={sortBy}
+        setSortBy={setSortBy}
       />
 
       <Totals totals={totals} />
