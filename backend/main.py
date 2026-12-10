@@ -1,6 +1,8 @@
 from fastapi import FastAPI
 
 from app.api.campaigns import router as campaign_router
+from app.api.insights import router as insights_router
+from app.api.planner import router as planner_router
 
 
 app = FastAPI(
@@ -8,6 +10,8 @@ app = FastAPI(
 )
 
 app.include_router(campaign_router)
+app.include_router(insights_router)
+app.include_router(planner_router)
 
 
 @app.get("/")
