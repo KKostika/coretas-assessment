@@ -1,3 +1,4 @@
+import os
 from datetime import date
 
 from fastapi import APIRouter
@@ -16,12 +17,40 @@ router = APIRouter()
 
 @router.post("/create-campaigns")
 def create_campaigns(
-    plan: CampaignPlan
+    plan: CampaignPlan,
 ):
 
     google_payload = map_to_google(plan)
 
     meta_payload = map_to_meta(plan)
+
+    simulate_google_failure = (
+        os.getenv(
+            "SIMULATE_GOOGLE_FAILURE",
+            "false",
+        ).lower()
+        == "true"
+    )
+
+    simulate_meta_failure = (
+        os.getenv(
+            "SIMULATE_META_FAILURE",
+            "false",
+        ).lower()
+        == "true"
+    )
+
+    google_status = (
+        "failed"
+        if simulate_google_failure
+        else "created"
+    )
+
+    meta_status = (
+        "failed"
+        if simulate_meta_failure
+        else "created"
+    )
 
     with Session(engine) as session:
 
@@ -30,7 +59,7 @@ def create_campaigns(
             campaign_id="g_12345",
             campaign_name="Google Created Campaign",
             campaign_type="pmax",
-            status="created",
+            status=google_status,
             date=date.today(),
             spend=0,
             impressions=0,
@@ -46,7 +75,7 @@ def create_campaigns(
             campaign_id="m_67890",
             campaign_name="Meta Created Campaign",
             campaign_type=plan.objective,
-            status="created",
+            status=meta_status,
             date=date.today(),
             spend=0,
             impressions=0,
@@ -64,11 +93,11 @@ def create_campaigns(
 
     return {
         "google": {
-            "status": "created",
-            "request": google_payload
+            "status": google_status,
+            "request": google_payload,
         },
         "meta": {
-            "status": "created",
-            "request": meta_payload
-        }
+            "status": meta_status,
+            "request": meta_payload,
+        },
     }

@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from dotenv import load_dotenv
 
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -7,6 +8,7 @@ from app.api.insights import router as insights_router
 from app.api.planner import router as planner_router
 from app.api.create_campaigns import router as create_campaigns_router
 
+load_dotenv()
 
 app = FastAPI(
     title="Coretas Assessment API"
