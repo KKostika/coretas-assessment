@@ -78,7 +78,9 @@ function CampaignTable({ campaigns }) {
           style={{
             fontWeight: "bold",
             backgroundColor:
-              "#f5f5f5",
+              "#1f2937",
+              color: "#ffffff",
+
           }}
         >
           <td>TOTAL</td>
