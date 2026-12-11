@@ -23,8 +23,50 @@ function Insights({ insights }) {
 
       <p>
         Best Conversion Value:{" "}
-        {insights.best_conversion_value_campaign.name}
+        {
+          insights
+            .best_conversion_value_campaign
+            .name
+        }
       </p>
+
+      {insights.low_ctr_insight && (
+        <>
+          <hr />
+
+          <h3>
+            Performance Alert
+          </h3>
+
+          <p>
+            <strong>Issue:</strong>{" "}
+            {
+              insights
+                .low_ctr_insight.issue
+            }
+          </p>
+
+          <p>
+            <strong>
+              Suggestion:
+            </strong>{" "}
+            {
+              insights
+                .low_ctr_insight
+                .suggestion
+            }
+          </p>
+
+          <p>
+            <strong>Reason:</strong>{" "}
+            {
+              insights
+                .low_ctr_insight
+                .reason
+            }
+          </p>
+        </>
+      )}
     </div>
   );
 }

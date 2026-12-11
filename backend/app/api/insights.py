@@ -3,6 +3,9 @@ from sqlmodel import Session, select
 
 from app.database.database import engine
 from app.models.campaign import Campaign
+from app.insights.rules import (
+    find_low_ctr_campaign,
+)
 
 router = APIRouter()
 
@@ -18,17 +21,24 @@ def get_insights():
 
         top_spend = max(
             campaigns,
-            key=lambda c: c.spend
+            key=lambda c: c.spend,
         )
 
         best_ctr = max(
             campaigns,
-            key=lambda c: c.ctr
+            key=lambda c: c.ctr,
         )
 
         best_conversion_value = max(
             campaigns,
-            key=lambda c: c.conversion_value or 0
+            key=lambda c: c.conversion_value
+            or 0,
+        )
+
+        low_ctr_insight = (
+            find_low_ctr_campaign(
+                campaigns
+            )
         )
 
         return {
@@ -44,4 +54,5 @@ def get_insights():
                 "name": best_conversion_value.campaign_name,
                 "conversion_value": best_conversion_value.conversion_value,
             },
+            "low_ctr_insight": low_ctr_insight,
         }
