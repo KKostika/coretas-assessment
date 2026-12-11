@@ -1,4 +1,32 @@
 function CampaignTable({ campaigns }) {
+  const totals = campaigns.reduce(
+    (acc, campaign) => {
+      acc.spend += campaign.spend || 0;
+      acc.impressions +=
+        campaign.impressions || 0;
+      acc.clicks += campaign.clicks || 0;
+      acc.conversionValue +=
+        campaign.conversion_value || 0;
+
+      return acc;
+    },
+    {
+      spend: 0,
+      impressions: 0,
+      clicks: 0,
+      conversionValue: 0,
+    }
+  );
+
+  const totalCtr =
+    totals.impressions > 0
+      ? (
+          (totals.clicks /
+            totals.impressions) *
+          100
+        ).toFixed(2)
+      : "0.00";
+
   return (
     <table border="1" cellPadding="10">
       <thead>
@@ -26,14 +54,15 @@ function CampaignTable({ campaigns }) {
 
             <td>{campaign.status}</td>
 
-            <td>{campaign.spend}</td>
+            <td>€{campaign.spend}</td>
 
             <td>{campaign.impressions}</td>
 
             <td>{campaign.clicks}</td>
 
             <td>
-              {(campaign.ctr * 100).toFixed(2)}%
+              {(campaign.ctr * 100).toFixed(2)}
+              %
             </td>
 
             <td>
@@ -43,6 +72,44 @@ function CampaignTable({ campaigns }) {
           </tr>
         ))}
       </tbody>
+
+      <tfoot>
+        <tr
+          style={{
+            fontWeight: "bold",
+            backgroundColor:
+              "#f5f5f5",
+          }}
+        >
+          <td>TOTAL</td>
+
+          <td>-</td>
+
+          <td>-</td>
+
+          <td>-</td>
+
+          <td>
+            €{totals.spend.toFixed(2)}
+          </td>
+
+          <td>
+            {totals.impressions}
+          </td>
+
+          <td>
+            {totals.clicks}
+          </td>
+
+          <td>
+            {totalCtr}%
+          </td>
+
+          <td>
+            €{totals.conversionValue.toFixed(2)}
+          </td>
+        </tr>
+      </tfoot>
     </table>
   );
 }
